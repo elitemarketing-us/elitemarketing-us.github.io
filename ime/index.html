@@ -684,10 +684,11 @@ layout();addEventListener('resize',layout);
 const go=d=>{fcs.forEach(e=>e.style.transitionDelay='0s');cur=(cur+d+fcs.length)%fcs.length;layout()};
 $('#fnext').onclick=()=>go(1);$('#fprev').onclick=()=>go(-1);
 fcs.forEach(el=>el.onclick=()=>{const i=+el.dataset.i;if(i!==cur){go(0);cur=i;layout()}else location.hash='#contato'});
-let auto;
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{fanOpen=true;
-  fcs.forEach((el,i)=>{let k=((i-cur)%fcs.length+fcs.length)%fcs.length;if(k>fcs.length/2)k-=fcs.length;el.style.transitionDelay=(Math.abs(k)*0.12)+'s'});
-  layout();auto=setInterval(()=>go(1),4200);},350)}},{threshold:.35}).observe(fan);
+let auto=null;
+const stag=open=>fcs.forEach((el,i)=>{let k=((i-cur)%fcs.length+fcs.length)%fcs.length;if(k>fcs.length/2)k-=fcs.length;el.style.transitionDelay=(open?Math.abs(k):(2-Math.min(2,Math.abs(k))))*0.1+'s'});
+new IntersectionObserver(es=>{const vis=es[0].isIntersecting;if(vis===fanOpen)return;
+  clearInterval(auto);auto=null;stag(vis);fanOpen=vis;layout();
+  if(vis)auto=setInterval(()=>go(1),4200);},{threshold:.3}).observe(fan);
 fan.addEventListener('pointerenter',()=>clearInterval(auto));
 
 /* HOTSPOTS */
