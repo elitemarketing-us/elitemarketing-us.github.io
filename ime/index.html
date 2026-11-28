@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IME · Instituto de Medicina do Esporte</title>
+<meta name="description" content="Instituto de Medicina do Esporte — Phoenix. Desenvolvemos saúde, aprimoramos performance. Porto Alegre, RS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter+Tight:wght@300;400;500;600;700&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EBEA; --paper:#F4F6F5; --card:#FFFFFF; --ink:#141818; --ink2:#4A5353; --mute:#8C9696;
+  --line:rgba(20,24,24,.09); --glass:rgba(255,255,255,.52); --glass-b:rgba(255,255,255,.7);
+  --teal:#13A3A6; --teal-d:#0B7C80; --mint:#C9F4E4; --lime:#D5F56A; --ember:#F08A3C;
+  --r-xl:44px; --r-lg:30px; --r-md:22px;
+  --shadow:0 30px 60px -30px rgba(10,40,40,.35), 0 8px 20px -12px rgba(10,40,40,.2);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Inter Tight",Manrope,sans-serif;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:9px 14px;border-radius:999px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(19,163,166,.18)}
+.gr,.fc img,.pc .ph2 img,.labcard img,.cta>img,.drphoto.inst>img:not(.drcut){filter:saturate(.84) contrast(1.04) brightness(1.02) sepia(.05)}
+.dot{font-family:DotGothic16,monospace;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;gap:14px;font:700 15px/1 Manrope;border:0;cursor:pointer;border-radius:999px;padding:8px 8px 8px 24px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.btn b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:transform .4s}
+.btn:hover{transform:translateY(-2px)}.btn:hover b{transform:rotate(-45deg)}
+.btn-p{background:var(--lime);color:#121a10;box-shadow:0 14px 30px -14px rgba(160,200,40,.9)}.btn-p b{background:#121a10;color:var(--lime)}
+.btn-g{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink)}.btn-g b{background:var(--ink);color:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px) scale(.985);filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.split.in .w>span{transform:none}
+
+/* NAV */
+nav.top{position:fixed;z-index:50;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));pointer-events:none}
+nav.top .bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(244,246,245,.55);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 10px 40px -20px rgba(0,40,40,.35);transition:background .4s}
+nav.top.solid .bar{background:rgba(244,246,245,.86)}
+.logo{display:flex;align-items:center;gap:10px;font:800 15px/1 "Inter Tight";letter-spacing:-.02em}
+.logo img{height:30px;width:auto}
+.menu{display:flex;gap:4px}
+.menu a{font:600 13.5px/1 Manrope;color:var(--ink2);padding:10px 14px;border-radius:999px;transition:background .3s,color .3s}
+.menu a:hover{background:rgba(255,255,255,.8);color:var(--ink)}
+.navr{display:flex;align-items:center;gap:8px}
+.navr .btn{padding:6px 6px 6px 18px;font-size:13.5px}.navr .btn b{width:34px;height:34px}
+.ph{width:46px;height:46px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+@media (max-width:1060px){.menu{display:none}}
+@media (max-width:520px){.navr .btn{display:none}}
+
+/* HERO */
+.hero{padding-top:calc(96px + env(safe-area-inset-top,0px))}
+.hcard{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:min(860px,92vh);background:#cfd5d4;box-shadow:var(--shadow);isolation:isolate}
+.hcard .slides{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.hcard .slides img{position:absolute;inset:0;left:auto;width:100%;object-position:70% 50%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease,transform 8s linear;transform:scale(1.08)}
+.hcard .slides img.on{opacity:1;transform:scale(1)}
+.hcard .xx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:saturate(.95) contrast(1.02);transform:scale(1.06);object-position:70% 50%}
+.hcard::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(240,243,242,.97) 0%,rgba(240,243,242,.9) 32%,rgba(240,243,242,.55) 46%,rgba(240,243,242,.12) 60%,rgba(240,243,242,0) 70%)}
+.hcard::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 1px 1px,rgba(20,24,24,.07) 1px,transparent 1.4px) 0 0/16px 16px;mask:linear-gradient(90deg,#000 0,#000 45%,transparent 70%);-webkit-mask:linear-gradient(90deg,#000 0,#000 45%,transparent 70%)}
+.hin{display:grid;grid-template-columns:1.1fr .9fr;min-height:inherit;padding:clamp(28px,5vw,72px);gap:20px}
+.hl{display:flex;flex-direction:column;justify-content:center;gap:26px;max-width:680px;min-width:0}
+.hl h1{font-size:clamp(38px,4.9vw,76px);font-weight:600}
+.hl h1 .soft{color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 30px rgba(0,0,0,.06);font-weight:500}
+.hl h1 .soft{color:rgba(20,24,24,.28)}
+.typed{font:500 clamp(16px,1.5vw,19px)/1.5 Manrope;color:var(--ink2);min-height:3em;max-width:520px}
+.typed .cur{display:inline-block;width:2px;height:1.1em;background:var(--teal);vertical-align:-3px;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.stats{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap;margin-top:10px}
+.stat{display:flex;flex-direction:column;gap:4px;padding-left:18px;border-left:1px solid rgba(20,24,24,.15)}
+.stat:first-child{padding-left:0;border:0}
+.stat .n{font:600 clamp(34px,3.6vw,54px)/1 "Inter Tight";letter-spacing:-.04em;color:var(--teal-d)}
+.stat .l{font:500 12.5px/1.3 Manrope;color:var(--ink2);max-width:150px}
+.hr{position:relative;min-width:0}
+.doc{position:absolute;right:-2%;bottom:calc(-1 * clamp(28px,5vw,72px));width:min(560px,100%);filter:drop-shadow(0 30px 40px rgba(0,30,30,.25))}
+.doc::before{content:"";position:absolute;left:8%;right:8%;top:6%;bottom:10%;border-radius:50%;background:radial-gradient(circle,rgba(236,241,240,.95),rgba(213,245,106,.25) 55%,transparent 72%);filter:blur(10px);z-index:-1}
+.doc img{width:100%;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:999px;background:rgba(240,243,242,.55);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 20px 40px -22px rgba(0,40,40,.45);font:600 13px/1.25 Manrope;color:var(--ink);animation:fl 7s ease-in-out infinite}
+.chip .ic{width:40px;height:40px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none}
+.chip .ic.t{background:var(--teal);color:#fff}
+.chip small{display:block;font-weight:500;color:var(--ink2);font-size:11.5px}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.c1{top:10%;right:0}
+.opts{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(560px,100%)}
+.opt{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:24px;background:rgba(245,247,246,.58);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 20px 40px -24px rgba(0,40,40,.5);transition:transform .4s,background .4s}
+.opt:hover{transform:translateY(-4px);background:rgba(255,255,255,.85)}
+.opt .oi{width:38px;height:38px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:15px;margin-bottom:4px}
+.opt b{font:600 17px/1.15 "Inter Tight"}
+.opt small{font:500 12.5px/1.4 Manrope;color:var(--ink2)}
+.opt em{font:700 12px Manrope;font-style:normal;color:var(--teal-d);margin-top:4px}
+@media (max-width:900px){.opts{position:relative;grid-template-columns:1fr}.hcard .slides img{width:100%}}.c2{top:52%;left:-6%;animation-delay:-2.5s}.c3{bottom:9%;right:4%;animation-delay:-4.5s}
+.scrollhint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font:600 11px Manrope;letter-spacing:.2em;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollhint span{width:1px;height:36px;background:linear-gradient(var(--ink2),transparent);animation:sh 2s infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:900px){
+  .hin{grid-template-columns:1fr}
+  .hr{min-height:420px}
+  .doc{right:50%;transform:translateX(50%);width:min(420px,92%)}
+  .c2{left:0}.c1{right:0;top:2%}
+  .hcard::before{background:linear-gradient(180deg,rgba(226,231,230,.95) 0%,rgba(226,231,230,.8) 55%,rgba(226,231,230,.35) 100%)}
+  .scrollhint{display:none}
+}
+
+/* SECTION BASE */
+section{position:relative}
+.scta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+#servicos,#laboratorio{overflow:hidden}
+html,body{max-width:100%;overflow-x:hidden}
+@media (max-width:600px){.hl h1{font-size:40px}.chip{font-size:11.5px;padding:8px 12px 8px 8px}.chip .ic{width:32px;height:32px}.stat .n{font-size:32px}}
+.sec{padding-block:clamp(44px,5.5vw,84px)}
+.panel{background:var(--paper);border-radius:var(--r-xl);margin-top:14px}
+.shead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:34px}
+.shead h2{font-size:clamp(34px,4.6vw,66px);font-weight:600;max-width:900px}
+.shead h2 em{font-style:normal;color:rgba(20,24,24,.3)}
+.shead p{max-width:620px;color:var(--ink2);margin:0}
+
+/* FAN CARDS */
+.fanctl{display:flex;gap:8px}
+.fanctl button{width:56px;height:38px;border-radius:999px;border:0;background:var(--lime);cursor:pointer;font-size:18px;transition:transform .3s}
+.fanctl button:hover{transform:scale(1.06)}
+.fan{position:relative;height:clamp(420px,42vw,540px);perspective:1600px}
+.fc{position:absolute;left:50%;top:50%;width:clamp(260px,30vw,420px);aspect-ratio:4/4.1;max-width:100%;border-radius:48px;overflow:hidden;background:#222;box-shadow:0 40px 70px -30px rgba(0,30,30,.5);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;cursor:pointer;transform-style:preserve-3d}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.fc:hover img{transform:scale(1.06)}
+.fc{background:#eef1f0!important}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(246,248,247,.75) 75%,rgba(246,248,247,.96))}
+.fc .lab{position:absolute;z-index:2;left:14px;right:14px;top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-radius:24px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);color:var(--ink);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.fc .lab h3{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.fc .lab small{display:block;opacity:.75;font:500 11.5px/1.3 Manrope;margin-top:4px}
+.fc .lab b{width:38px;height:38px;flex:none;border-radius:50%;background:var(--lime);color:#121a10;display:grid;place-items:center}
+.fc .desc{position:absolute;z-index:2;left:20px;right:20px;bottom:20px;color:var(--ink);font:500 13.5px/1.45 Manrope;opacity:0;transform:translateY(10px);transition:.6s}
+.fc.c0 .desc{opacity:1;transform:none}
+
+/* TECH / LAB */
+.lab3d{position:relative;perspective:2000px;padding-block:0}
+.screen{position:relative;border-radius:40px;background:linear-gradient(160deg,#F7F8F8 0%,#E9ECEC 100%);box-shadow:0 2px 0 #fff inset,0 60px 90px -40px rgba(0,25,25,.45),0 0 0 12px #121515,0 0 0 13px #2a2f2f;transform:rotateX(14deg) rotateY(-10deg) rotateZ(1.5deg);transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.2,.8,.2,1);overflow:hidden;min-height:640px;margin:30px 14px}
+.lab3d.in .screen{transform:rotateX(4deg) rotateY(-4deg) rotateZ(.5deg)}
+.screen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(20,24,24,.09) 1px,transparent 1.3px) 0 0/14px 14px;pointer-events:none}
+.sg{position:relative;display:grid;grid-template-columns:240px 1fr 300px;gap:20px;padding:34px;min-height:640px}
+.big4{font-size:96px;line-height:.9;color:rgba(20,24,24,.18)}
+.side small{font:600 11px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.arrows{display:flex;gap:10px;margin-top:26px}
+.arrows span{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.25)}
+.phase{margin-top:34px;display:flex;flex-direction:column;gap:12px}
+.phase div{display:flex;gap:12px;align-items:flex-start;font:500 13px/1.4 Manrope;color:var(--ink2)}
+.phase b{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 11px Manrope;color:var(--ink);box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
+.phase div.on b{background:var(--ink);color:#fff}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding-bottom:90px}
+.stage .glow{position:absolute;width:80%;aspect-ratio:1;left:10%;top:8%;border-radius:50%;background:radial-gradient(circle,rgba(240,150,70,.55),rgba(240,150,70,0) 65%);filter:blur(20px);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6;transform:scale(1.1)}}
+.ath{position:relative;flex:none;width:340px;max-width:100%;aspect-ratio:1117/1949}
+.ath .run{position:absolute;inset:0;width:100%;height:100%}
+.ath .frame{position:absolute;inset:0;border-radius:200px 200px 36px 36px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(60,30,0,.45);-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.ath .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%;filter:saturate(.9) contrast(1.05)}
+.ath .rim{position:absolute;inset:0;background:url(assets/atleta_cut.png) center/100% 100% no-repeat;filter:sepia(1) saturate(4) hue-rotate(-10deg) brightness(1.1);opacity:.22;mix-blend-mode:screen;-webkit-mask:radial-gradient(circle at 70% 25%,#000,transparent 45%);mask:radial-gradient(circle at 70% 25%,#000,transparent 45%)}
+.hs{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.hs .p{width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--ink);box-shadow:0 0 0 0 rgba(19,163,166,.6);animation:ring 2.4s infinite;cursor:pointer;transition:transform .3s}
+.hs:hover .p,.hs.on .p{transform:scale(1.25);border-color:var(--teal)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(19,163,166,.55)}80%,100%{box-shadow:0 0 0 18px rgba(19,163,166,0)}}
+.hs .tip{position:absolute;left:30px;top:50%;transform:translate(0,-50%) scale(.92);opacity:0;pointer-events:none;white-space:nowrap;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid #fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 30px -14px rgba(0,0,0,.35);font:600 12.5px/1.3 Manrope;transition:.35s}
+.hs .tip small{display:block;font-weight:500;color:var(--ink2)}
+.hs:hover .tip,.hs.on .tip{opacity:1;transform:translate(0,-50%) scale(1)}
+.hs.l .tip{left:auto;right:30px}
+.readout{border-radius:26px;background:rgba(255,255,255,.62);border:1px solid #fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:20px;box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
+.readout .dot{font-size:54px;line-height:1;color:var(--ink)}
+.readout .dot sup{font-size:20px;margin-left:4px}
+.readout p{margin:8px 0 0;font:500 13px/1.45 Manrope;color:var(--ink2)}
+.rc{display:flex;flex-direction:column;gap:16px}
+.labcard{position:relative;border-radius:30px;overflow:hidden;min-height:250px;padding:22px;color:#fff;background:linear-gradient(160deg,#3a3430,#1b1918)}
+.labcard{background:#f4f6f5!important;color:var(--ink)!important}
+.labcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.labcard::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(20deg,rgba(244,246,245,.96) 0%,rgba(244,246,245,.85) 38%,rgba(244,246,245,.35) 62%,rgba(244,246,245,.1) 100%)}
+.labcard>*:not(img){z-index:2}
+.labcard>*{position:relative}
+.labcard h3{font-size:26px;font-weight:500;margin-top:84px;max-width:200px}
+.labcard .pl{position:absolute;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;background:var(--lime);color:#121a10;box-shadow:0 10px 24px -8px rgba(213,245,106,.8);display:grid;place-items:center}
+.tabs{position:absolute;left:34px;right:34px;bottom:30px;display:flex;align-items:flex-end;gap:0;pointer-events:auto}
+.tabs button{flex:0 0 auto;border:0;cursor:pointer;margin-right:-14px;padding:16px 34px 40px 20px;border-radius:22px 22px 0 0;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 13px Manrope;color:var(--ink2);box-shadow:-6px -4px 16px -10px rgba(0,0,0,.3);transition:transform .35s,background .35s;text-align:left}
+.tabs button.on{background:#fff;color:var(--ink);transform:translateY(-10px)}
+.ask{position:absolute;left:34px;right:34px;bottom:22px;height:58px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:12px;padding:0 10px 0 22px;box-shadow:0 18px 34px -18px rgba(0,0,0,.4);font:500 14.5px Manrope;color:var(--mute);z-index:2}
+.ask .txt{flex:1;color:var(--ink2)}
+.ask b{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+@media (max-width:1100px){.sg{grid-template-columns:1fr;padding:22px 18px 120px}.side,.rc{order:2}.stage{order:1;min-height:340px}.screen{transform:none!important;margin:20px 0}.tabs{display:none}.big4{font-size:64px}}
+
+/* PROGRAMS */
+.pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.pc{position:relative;grid-column:span 4;border-radius:var(--r-lg);background:var(--card);padding:26px;overflow:hidden;min-height:330px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 20px 40px -30px rgba(0,40,40,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform-style:preserve-3d}
+.pc:hover{box-shadow:0 40px 60px -30px rgba(0,40,40,.45)}
+.pc.wide{grid-column:span 8}
+.pc .ph2{position:absolute;inset:0;z-index:0}
+.pc .ph2 img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.pc:hover .ph2 img{transform:scale(1.05)}
+.pc.img{color:#fff}
+.pc.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,22,22,.78) 0%,rgba(0,22,22,.25) 45%,rgba(0,22,22,.15) 65%,rgba(0,22,22,.6) 100%)}
+.pc>*:not(.ph2){position:relative;z-index:1}
+.pc.fade .ph2{left:auto;width:72%}
+.pc.fade .ph2 img{object-position:62% 60%}
+.pc.fade::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#fff 0%,#fff 38%,rgba(255,255,255,.85) 46%,rgba(255,255,255,.35) 58%,rgba(255,255,255,0) 70%)}
+.pc.fade>*:not(.ph2){max-width:58%}
+.pc.fade li{background:rgba(232,235,234,.9)}
+@media (max-width:700px){.pc.fade .ph2{width:100%}.pc.fade::after{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.9) 55%,rgba(255,255,255,.4))}.pc.fade>*:not(.ph2){max-width:100%}}
+.pc .k{font:600 11px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.pc.img .k{color:var(--mint)}
+.pc h3{font-size:30px;font-weight:600}
+.pc p{margin:0;font-size:14.5px;color:var(--ink2)}
+.pc.img p{color:rgba(255,255,255,.85)}
+.pc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pc li{font:600 12px Manrope;padding:7px 11px;border-radius:999px;background:var(--bg);color:var(--ink2)}
+.pc.img li{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pc .go{margin-top:auto;align-self:flex-start;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .4s}
+.pc.img .go{background:#fff;color:#111}
+.pc:hover .go{transform:rotate(-45deg)}
+.pc .wk{font-size:72px;line-height:.9;color:var(--teal-d)}
+@media (max-width:980px){.pc,.pc.wide{grid-column:span 12}}
+
+/* DOCTOR */
+.drsec .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.drsec .q{font:500 clamp(24px,2.6vw,38px)/1.2 "Inter Tight";letter-spacing:-.02em;margin:22px 0}
+.drsec .q span{color:var(--teal-d)}
+.drsec p{color:var(--ink2);max-width:560px}
+.drphoto{position:relative;border-radius:var(--r-xl);background:linear-gradient(160deg,#dfe5e4,#c9d1d0);aspect-ratio:1/1.02;overflow:hidden;box-shadow:var(--shadow)}
+.drphoto::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(213,245,106,.55),transparent 55%)}
+.drphoto img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(78%,460px)}
+.drphoto .chip{animation-duration:8s}
+.drphoto.inst img{left:0;bottom:0;transform:none;width:100%;height:100%;object-fit:cover}
+.drphoto.inst::before{z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,20,20,.35))}
+.drphoto.inst .chip{z-index:3}
+.drphoto.inst img.drcut{z-index:2;left:auto;right:7%;bottom:-7%;top:auto;width:auto;height:96%;max-width:none;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+.drphoto.inst .chip:first-of-type{right:auto}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.cred{padding:18px;border-radius:22px;background:var(--card)}
+.cred .n{font:600 34px/1 "Inter Tight";letter-spacing:-.03em;color:var(--teal-d)}
+.cred .l{font:500 12.5px/1.35 Manrope;color:var(--ink2);margin-top:6px}
+@media (max-width:900px){.drsec .grid{grid-template-columns:1fr}.creds{grid-template-columns:1fr 1fr}}
+
+/* OBJETIVOS */
+.obj{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ob{position:relative;padding:28px;border-radius:var(--r-lg);background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .5s}
+.ob:hover{background:#fff;transform:translateY(-6px)}
+.ob .dot{font-size:40px;color:rgba(20,24,24,.18)}
+.ob h3{font-size:24px;font-weight:600;margin:18px 0 10px}
+.ob p{margin:0;color:var(--ink2);font-size:14.5px}
+@media (max-width:900px){.obj{grid-template-columns:1fr}}
+
+/* PHOENIX */
+.phx{position:relative;border-radius:var(--r-xl);overflow:hidden;background:#141515;color:#fff;padding:clamp(28px,6vw,90px);isolation:isolate}
+.phx::before{content:"";position:absolute;inset:-30%;z-index:-1;background:conic-gradient(from 210deg at 70% 60%,rgba(240,138,60,.0),rgba(240,138,60,.55),rgba(213,245,106,.25),rgba(19,163,166,.35),rgba(240,138,60,0));filter:blur(70px);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phx::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 1.3px) 0 0/16px 16px}
+.phx .tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.8)}
+.phx h2{font-size:clamp(40px,6vw,92px);font-weight:600;margin:24px 0 18px}
+.phx h2 em{font-style:normal;color:var(--ember)}
+.phx>p{max-width:640px;color:rgba(255,255,255,.75);margin:0}
+.floors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.fl{padding:26px;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .5s,background .5s}
+.fl:hover{background:rgba(255,255,255,.1);transform:translateY(-6px)}
+.fl .dot{font-size:46px;color:var(--ember);line-height:1}
+.fl h3{font-size:24px;font-weight:600;margin:16px 0 8px}
+.fl p{margin:0;color:rgba(255,255,255,.7);font-size:14.5px}
+.fl ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.fl li{font:600 12px Manrope;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.1)}
+@media (max-width:900px){.floors{grid-template-columns:1fr}}
+
+
+/* TEAM */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.team{align-items:stretch}
+.tg{border-radius:26px;background:var(--card);padding:22px;height:420px;display:flex;flex-direction:column}
+.tg .ls{flex:1;min-height:0;overflow-y:auto;padding-right:6px;scrollbar-width:thin;-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}
+.tg .more{font:600 11.5px Manrope;color:var(--teal-d);margin-top:8px;border:0!important;padding:0!important}
+.tg h4{margin:0 0 12px;font:700 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d)}
+.tg div{font:500 13px/1.45 Manrope;color:var(--ink2);padding:7px 0;border-top:1px solid var(--line)}
+.tg div b{display:block;color:var(--ink);font-weight:600}
+@media (max-width:1100px){.team{grid-template-columns:1fr 1fr}.tg{height:auto}.tg .ls{max-height:320px}}
+@media (max-width:560px){.team{grid-template-columns:1fr}}
+
+/* FIMS strip */
+.fims{display:flex;align-items:center;gap:28px;padding:28px 34px;border-radius:var(--r-lg);background:var(--card);margin-top:14px}
+.fims img{height:84px;width:auto}
+.fims p{margin:0;color:var(--ink2);max-width:880px}
+.fims b{color:var(--ink)}
+@media (max-width:700px){.fims{flex-direction:column;align-items:flex-start}}
+
+/* CONTACT */
+.cta{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:640px;display:grid;grid-template-columns:1.1fr .9fr;isolation:isolate;background:#dfe4e3}
+.cta>img{position:absolute;top:0;right:0;bottom:0;left:auto;width:64%;height:100%;object-fit:cover;object-position:30% 50%;z-index:-2;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 16%,#000 34%);mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 16%,#000 34%)}
+.cta{background:#F4F6F5}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#F4F6F5 0%,#F4F6F5 40%,rgba(244,246,245,.85) 48%,rgba(244,246,245,.45) 58%,rgba(244,246,245,.1) 72%,rgba(244,246,245,0) 80%)}
+@media (max-width:900px){.cta>img{width:100%;opacity:.35}}
+.cta .l{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.cta h2{font-size:clamp(40px,5vw,78px);font-weight:600}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}
+.phones div{padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:600 16px Manrope}
+.phones small{display:block;font:500 11px Manrope;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.addr{display:flex;gap:14px;align-items:flex-start;color:var(--ink2)}
+.addr b{color:var(--ink)}
+@media (max-width:900px){.cta{grid-template-columns:1fr}.phones{grid-template-columns:1fr}}
+
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* marquee */
+.mq{overflow:hidden;padding-block:12px;border-block:1px solid var(--line);margin-top:14px}
+.mq .tr{display:flex;gap:28px;width:max-content;animation:mq 38s linear infinite}
+.mq span{font:500 clamp(13px,1.15vw,16px)/1 "Inter Tight";letter-spacing:.02em;color:rgba(20,24,24,.45);white-space:nowrap;display:flex;align-items:center;gap:28px}
+.mq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* cursor glow */
+.cg{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(213,245,106,.22),transparent 60%);transform:translate(-50%,-50%);transition:opacity .4s;mix-blend-mode:multiply}
+@media (hover:none){.cg{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.split .w>span{transform:none}}
+
+/* IME green gradient (28/11) */
+:root{--g1:#13A07A;--g2:#0B6F74;--gtext:linear-gradient(120deg,#0B7C80 0%,#16A37F 55%,#4CC98E 100%);--gbtn:linear-gradient(135deg,#22B07A 0%,#0F8C7A 55%,#0B6F74 100%)}
+.stat .n,.cred .n,.pc .wk,.big4{background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.btn-p{background:var(--gbtn)!important;color:#fff!important;box-shadow:0 14px 30px -14px rgba(11,111,116,.75)!important}
+.btn-p b{background:#fff!important;color:#0B6F74!important}
+.ph,.fanctl button,.labcard .pl,.fc .lab b{background:var(--gbtn)!important;color:#fff!important}
+.ph svg{stroke:#fff}
+
+/* ===== LANDING (Objetivos para baixo) ===== */
+.lp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.lp-circle{width:190px;height:190px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 30px 50px -30px rgba(0,40,40,.35);padding:20px}
+.lp-circle b{font:600 52px/1 "Inter Tight";letter-spacing:-.04em;background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lp-circle small{font:500 12.5px/1.35 Manrope;color:var(--ink2);margin-top:6px;max-width:130px}
+.lp-circle.sm{width:150px;height:150px}.lp-circle.sm b{font-size:40px}
+.lp-note{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:30px;padding:24px 28px;max-width:460px;box-shadow:0 30px 50px -30px rgba(0,40,40,.3)}
+.lp-num{font:700 30px/1 "Inter Tight";letter-spacing:-.03em;color:var(--ink)}
+.lp-note h4{margin:0 0 8px;font:600 19px/1.2 "Inter Tight"}
+.lp-note p{margin:0;font-size:14px;color:var(--ink2)}
+.lp-stage{position:relative;height:clamp(420px,46vw,620px);margin-top:10px;display:flex;align-items:center;justify-content:center}
+.lp-big{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.lp-big span{font:500 clamp(52px,10vw,170px)/.92 "Inter Tight";letter-spacing:-.05em;white-space:nowrap}
+.lp-big .l1{color:rgba(20,24,24,.22);padding-left:2%}
+.lp-big .l2{color:var(--ink);text-align:right;padding-right:2%}
+.lp-big .l3{background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:4%}
+.lp-card{position:relative;z-index:2;width:clamp(210px,21vw,300px);aspect-ratio:4/5;border-radius:60px 60px 60px 140px;overflow:hidden;transform:rotate(-7deg);box-shadow:0 50px 80px -40px rgba(0,40,40,.55);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.lp-card:hover{transform:rotate(-3deg) scale(1.02)}
+.lp-card img{width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1.2s}
+.lp-cap{position:absolute;left:18px;right:18px;bottom:44px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lp-cap b{display:block;font:600 15px/1.2 "Inter Tight"}.lp-cap small{font:500 11.5px Manrope;color:var(--ink2)}
+.lp-dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:6px}
+.lp-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);transition:.3s}.lp-dots i.on{width:18px;border-radius:4px;background:#fff}
+.lp-arrow{position:absolute;z-index:3;top:auto;bottom:6%;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;transition:transform .3s}
+.lp-arrow:hover{transform:scale(1.08)}.lp-arrow.l{left:calc(50% - 230px)}.lp-arrow.r{right:calc(50% - 230px);background:var(--gbtn);color:#fff;border:0}
+.tour{display:grid;grid-template-columns:.9fr 1.4fr;gap:clamp(20px,4vw,60px);background:#fff;border-radius:var(--r-xl);padding:clamp(28px,4vw,56px);box-shadow:0 30px 60px -40px rgba(0,40,40,.3)}
+.tour-l{display:flex;flex-direction:column;gap:20px;justify-content:center;min-width:0}
+.tour-thumb{width:120px;height:76px;border-radius:18px;overflow:hidden}.tour-thumb img{width:100%;height:100%;object-fit:cover}
+.tour-h{display:flex;flex-direction:column;font:500 clamp(40px,5.2vw,78px)/.95 "Inter Tight";letter-spacing:-.045em;margin:0}
+.tour-h span{color:rgba(20,24,24,.3)}.tour-h b{font-weight:600;background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tour-l p{margin:0;color:var(--ink2);max-width:420px}
+.tour-l .btn{align-self:flex-start}
+.tour-r{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;min-width:0}
+.tc{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:3/5;box-shadow:0 30px 50px -30px rgba(0,40,40,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tc.up{transform:translateY(-40px)}.tc:hover{transform:translateY(-10px)}.tc.up:hover{transform:translateY(-50px)}
+.tc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.tc:hover img{transform:scale(1.06)}
+.tc-cap{position:absolute;left:12px;right:12px;bottom:12px;padding:14px;border-radius:22px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tc-k{font:700 10.5px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d)}
+.tc-cap b{display:block;font:600 16px/1.2 "Inter Tight";margin:4px 0 0}.tc-cap small{display:block;max-height:0;overflow:hidden;opacity:0;font:500 12px/1.4 Manrope;color:var(--ink2);transition:max-height .5s,opacity .4s,margin .4s}.tc:hover .tc-cap small{max-height:120px;opacity:1;margin-top:6px}@media (hover:none){.tc-cap small{max-height:none;opacity:1;margin-top:6px}}
+.lp-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:10px}
+.lp-h2{font:500 clamp(46px,7.5vw,120px)/.92 "Inter Tight";letter-spacing:-.05em;margin:0}
+.lp-h2 span{color:rgba(20,24,24,.25)}.lp-h2 b{font-weight:600;color:var(--ink)}
+.lp-sub{max-width:720px;color:var(--ink2);margin:0 0 30px}
+.fin{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:640px;background:#F4F6F5;isolation:isolate}
+.fin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;z-index:-2}
+.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#F4F6F5 0%,rgba(244,246,245,.92) 34%,rgba(244,246,245,.4) 55%,rgba(244,246,245,0) 75%)}
+.fin-big{position:absolute;left:-1%;bottom:-4%;font:600 clamp(90px,19vw,300px)/.8 "Inter Tight";letter-spacing:-.06em;color:rgba(255,255,255,.55);mix-blend-mode:overlay;pointer-events:none;z-index:0}
+.fin-in{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;min-height:640px;padding:clamp(28px,5vw,72px)}
+.fin-l{display:flex;flex-direction:column;gap:22px}
+.fin-l h2{font:600 clamp(40px,5vw,78px)/.95 "Inter Tight";letter-spacing:-.045em;margin:0}
+.fin-badge{display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:26px;background:rgba(255,255,255,.6);border:1px solid #fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.fin-badge b{font:600 40px/1 "Inter Tight";background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fin-badge small{font:500 12.5px/1.3 Manrope;color:var(--ink2);max-width:130px}
+@media (max-width:980px){.tour{grid-template-columns:1fr}.tour-r{grid-template-columns:1fr 1fr}.tc.up{transform:none}.lp-arrow.l{left:8%}.lp-arrow.r{right:8%}.fin-in{flex-direction:column;align-items:flex-start}.fin>img{opacity:.35}}
+@media (max-width:560px){.tour-r{grid-template-columns:1fr}.lp-circle{width:150px;height:150px}.lp-circle b{font-size:40px}}
+
+.lp-big2{margin:26px 0 34px;font:500 clamp(54px,9.5vw,160px)/.9 "Inter Tight";letter-spacing:-.05em}
+.lp-big2 .l1{color:rgba(20,24,24,.22)}.lp-big2 .l2{color:var(--ink)}
+.lp-big2 .l3{background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.obrow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;perspective:1400px}
+.obc{position:relative;border-radius:30px;padding:22px 20px 24px;min-height:260px;background:#fff;box-shadow:0 30px 50px -34px rgba(0,40,40,.4);display:flex;flex-direction:column;gap:10px;transition:transform .6s cubic-bezier(.2,.8,.2,1),background .5s,color .5s;cursor:default}
+.obc:nth-child(odd){transform:translateY(18px) rotate(-1.5deg)}.obc:nth-child(even){transform:rotate(1.5deg)}
+.obc .n{font:700 30px/1 "Inter Tight";letter-spacing:-.03em;color:rgba(20,24,24,.2);transition:color .5s}
+.obc h4{margin:auto 0 0;font:600 18px/1.15 "Inter Tight"}.obc p{margin:0;font-size:13px;line-height:1.45;color:var(--ink2);transition:color .5s}
+.obc:hover,.obc.on{background:var(--gbtn);color:#fff;transform:translateY(-8px) rotate(0)}
+.obc:hover .n,.obc.on .n{color:rgba(255,255,255,.55)}.obc:hover p,.obc.on p{color:rgba(255,255,255,.85)}
+@media (max-width:1100px){.obrow{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.obrow{grid-template-columns:1fr 1fr}.obc{min-height:210px}}
+</style>
+</head>
+<body>
+<div class="cg" id="cg"></div>
+
+<nav class="top" id="nav"><div class="wrap"><div class="bar">
+  <a class="logo" href="#topo"><img src="assets/logo-novo3.png" alt="IME · Instituto de Medicina do Esporte"></a>
+  <div class="menu">
+    <a href="#instituto">O Instituto</a><a href="#servicos">Serviços</a><a href="#laboratorio">Avaliações</a><a href="#programas">Programas</a><a href="#phoenix">Phoenix</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a>
+  </div>
+  <div class="navr">
+    <a class="btn btn-p" href="#contato">Agende sua consulta <b>↗</b></a>
+    <a class="ph" href="#contato" aria-label="Telefones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121a10" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  </div>
+</div></div></nav>
+
+<!-- HERO -->
+<header class="hero" id="topo"><div class="wrap">
+  <div class="hcard">
+    <div class="slides" id="hv"><img class="gr on" src="assets/hero1.jpg" alt="Atleta descansando no tapete com halteres"><img class="gr" src="assets/hero2.jpg" alt="Fisioterapeuta atendendo paciente"><img class="gr" src="assets/hero3.jpg" alt="Atleta fazendo afundo na academia"></div>
+    <div class="hin">
+      <div class="hl">
+        <span class="tag rv"><i></i> Medicina do Esporte · Porto Alegre</span>
+        <h1 class="split" data-split>Desenvolvemos saúde, <span class="soft">aprimoramos performance</span></h1>
+        <div class="typed rv d2"><span id="ty"></span><span class="cur"></span></div>
+        <div class="rv d3" style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-p" href="#contato">Agende sua consulta <b>↗</b></a>
+          <a class="btn btn-g" href="#servicos">Conheça o Instituto <b>↓</b></a>
+        </div>
+        <div class="stats rv d4">
+          <div class="stat"><span class="n"><span data-count="25">0</span>+</span><span class="l">anos de experiência do Dr. Felix</span></div>
+          <div class="stat"><span class="n">1º</span><span class="l">serviço das Américas certificado pela FIMS</span></div>
+          <div class="stat"><span class="n"><span data-count="2012" data-from="1990">1990</span></span><span class="l">ano de fundação do IME</span></div>
+        </div>
+      </div>
+      <div class="hr">
+        <div id="doc"></div>
+        <div class="chip c1 rv d3"><span class="ic t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg></span><span>Collaborating Center of Sports Medicine<small>Federação Internacional de Medicina do Esporte</small></span></div>
+        <div class="opts rv d4">
+          <a class="opt" href="#servicos"><span class="oi">✚</span><b>Centro de Fisioterapia</b><small>Reabilitação traumato-ortopédica, esportiva e postural.</small><em>Saiba mais ↗</em></a>
+          <a class="opt" href="#laboratorio"><span class="oi">⚡</span><b>Medicina do Esporte</b><small>Avaliação e performance com ciência e tecnologia de ponta.</small><em>Saiba mais ↗</em></a>
+        </div>
+      </div>
+    </div>
+    <div class="scrollhint">ROLE<span></span></div>
+  </div>
+  <div class="mq"><div class="tr" id="mq"></div></div>
+</div></header>
+
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos"><div class="wrap">
+  <div class="shead">
+    <span class="tag rv"><i></i> Nossas especialidades</span>
+    <h2 class="split" data-split>Tecnologia de ponta, equipe <em>altamente qualificada</em> e conhecimento científico</h2>
+    <div class="fanctl rv d2"><button id="fprev" aria-label="Anterior">←</button><button id="fnext" aria-label="Próximo">→</button></div>
+  </div>
+  <div class="fan rv" id="fan"></div>
+  <div class="scta rv"><a class="btn btn-p" href="#contato">Agende sua consulta <b>↗</b></a><a class="btn btn-g" href="#laboratorio">Conheça as avaliações <b>→</b></a></div>
+</div></section>
+
+<!-- LABORATÓRIO 3D -->
+<section class="sec panel" id="laboratorio"><div class="wrap">
+  <div class="shead">
+    <span class="tag rv"><i></i> Laboratório do Esporte</span>
+    <h2 class="split" data-split>Cada parte do seu corpo, <em>medida com precisão</em></h2>
+    <p class="rv d2">A Medicina do Esporte avalia através de testes tradicionais e inovadores os parâmetros que influenciam o seu desempenho, para que você atinja um novo patamar de performance física e atlética.</p>
+  </div>
+  <div class="lab3d rv" id="lab3d">
+    <div class="screen"><div class="sg">
+      <div class="side">
+        <div class="dot big4">10</div>
+        <small>avaliações no laboratório</small>
+        <div class="arrows"><span>←</span><span>→</span></div>
+        <div class="phase" id="phase">
+          <small style="margin-bottom:4px">Fisioterapia · 3 fases</small>
+          <div class="on"><b>I</b><span><strong style="color:var(--ink)">Analgésica e Antiinflamatória</strong><br>quando há dor e/ou inflamação</span></div>
+          <div><b>II</b><span><strong style="color:var(--ink)">Exercícios Terapêuticos</strong><br>reforço muscular</span></div>
+          <div><b>III</b><span><strong style="color:var(--ink)">Funcional</strong><br>retomada das atividades e do esporte</span></div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="glow"></div>
+        <div class="ath" id="ath">
+          <img class="run" src="assets/runner_cut.png" alt="Atleta correndo">
+        </div>
+      </div>
+      <div class="rc">
+        <div class="readout"><div style="display:flex;justify-content:space-between;align-items:center"><small style="font:600 11px Manrope;letter-spacing:.14em;color:var(--mute)" id="rdk">ERGOESPIROMETRIA</small><span style="font-size:18px">⌁</span></div>
+          <div class="dot" id="rdn">VO<sup>2</sup></div><p id="rdp">Capacidade cardiorrespiratória medida em esforço, base para prescrever o seu treino.</p></div>
+        <div class="labcard"><img src="assets/football.jpg" alt="Jogador de futebol em movimento"><span style="font:600 12px Manrope;opacity:.8">◷ Programa Performance</span><h3>Alavancar a sua performance com segurança</h3><a class="pl" href="#programas">↗</a></div>
+      </div>
+    </div>
+    <div class="tabs" aria-hidden="true"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROGRAMAS -->
+<section class="sec" id="programas"><div class="wrap">
+  <div class="shead">
+    <span class="tag rv"><i></i> Programas</span>
+    <h2 class="split" data-split>Um programa para <em>cada objetivo</em></h2>
+    <p class="rv d2">A prescrição e o monitoramento do seu treinamento têm suporte numérico preciso, baseado nos resultados dos testes e avaliações.</p>
+  </div>
+  <div class="pgrid">
+    <article class="pc wide fade rv tilt"><div class="ph2"><img src="assets/track16.jpg" alt="Atleta correndo na pista"></div>
+      <span class="k">Programa Performance</span><h3>Mais condicionamento, força, velocidade e flexibilidade</h3>
+      <p>Avaliações compostas por anamneses, testes biomecânicos, fisiológicos, bioquímicos, metabólicos e avaliações morfofuncionais.</p>
+      <ul><li>Consulta Médico do Esporte</li><li>Consulta Nutricional</li><li>Suplementação</li><li>Exames Bioquímicos</li><li>Avaliações Cardiológicas</li><li>Composição Corporal</li><li>Fisiológicas</li><li>Biomecânicas</li></ul>
+      <a class="go" href="#contato">↗</a></article>
+    <article class="pc rv d1 tilt"><span class="k">Programa Start</span><div class="dot wk"><span data-count="8">0</span> sem</div><h3>Alimentação saudável e duradoura</h3>
+      <ul><li>Consulta Médico do Esporte</li><li>4 consultas com a Nutricionista</li><li>4 dietas personalizadas</li><li>4 avaliações antropométricas</li></ul><a class="go" href="#contato">↗</a></article>
+    <article class="pc rv tilt"><span class="k">Mais Pilates</span><h3>Mais postura, força, flexibilidade e bem-estar</h3>
+      <p>Prevenção e reabilitação de alterações músculo-esqueléticas, desvios posturais, encurtamentos e desequilíbrios musculares. Começa com aula experimental e avaliação FMS.</p><a class="go" href="#contato">↗</a></article>
+    <article class="pc img rv d1 tilt"><div class="ph2"><img src="assets/laptop.jpg" alt="Treino em casa acompanhando a aula"></div><span class="k">Programa Trainer</span><h3>Treine onde e com quem quiser</h3>
+      <p>Personal Trainers que dão sequência aos resultados das avaliações: academias, clubes, parques ou em casa.</p><a class="go" href="#contato">↗</a></article>
+    <article class="pc rv d2 tilt"><span class="k">Meu Programa</span><h3>Treinar com foco e com eficiência</h3>
+      <p>Conhecimento e experiência dos nossos profissionais unidos a tecnologias de avaliação de performance de última geração, para alavancar seus resultados de forma segura em poucos meses.</p><a class="go" href="#contato">↗</a></article>
+  </div>
+  <div class="scta rv"><a class="btn btn-p" href="#contato">Quero começar meu programa <b>↗</b></a><a class="btn btn-g" href="#contato">Fale pelo telefone <b>→</b></a></div>
+</div></section>
+
+<!-- DR -->
+<section class="sec panel drsec" id="instituto"><div class="wrap"><div class="grid">
+  <div>
+    <span class="tag rv"><i></i> O Instituto</span>
+    <div class="q split" data-split>“A saúde pelo esporte é nosso lema maior. <span>É o nosso ponto de partida e também nosso norteador.</span>”</div>
+    <p class="rv d1"><b>Dr. Felix Albuquerque Drummond</b> · Médico do Esporte</p>
+    <p class="rv d2">O IME é um centro de avaliação para atletas de alto rendimento, esportistas amadores e pessoas em geral que desejem iniciar uma atividade física e melhorar seu quadro geral de saúde. Coordenado pelo Dr. Felix, com mais de 25 anos de experiência, é referência internacional na área.</p>
+    <div class="creds rv d3">
+      <div class="cred"><div class="n"><span data-count="25">0</span>+</div><div class="l">anos de experiência</div></div>
+      <div class="cred"><div class="n"><span data-count="20">0</span></div><div class="l">profissionais na equipe</div></div>
+      <div class="cred"><div class="n"><span data-count="6">0</span></div><div class="l">áreas: Medicina Esportiva, Nutrição, Biomecânica, Fisiologia, Fisioterapia e Ed. Física</div></div>
+    </div>
+  </div>
+  <div class="drphoto inst rv d2 tilt">
+    <img src="assets/recepcao.jpg" alt="Recepção do Instituto de Medicina do Esporte">
+    <img class="drcut" src="assets/felix_ai_cut.png" alt="Dr. Felix Albuquerque Drummond">
+    <div class="chip" style="top:8%;left:6%"><span class="ic t">✓</span><span>Referência internacional<small>Medicina do Esporte</small></span></div>
+    <div class="chip" style="bottom:10%;right:5%;animation-delay:-3s"><span class="ic">★</span><span>Avaliação pré-participação<small>e de performance</small></span></div>
+  </div>
+</div>
+<div class="fims rv"><img src="assets/fims.png" alt="FIMS"><p>Fundado em 2012, o IME é o <b>primeiro serviço das Américas certificado como “Collaborating Center of Sports Medicine”</b> pela Federação Internacional de Medicina do Esporte (FIMS), o que o reconhece como instituição promotora do ensino e da pesquisa da Medicina Esportiva, bem como das melhores práticas para os cuidados com a saúde dos atletas.</p></div>
+</div></section>
+
+<!-- OBJETIVOS (landing) -->
+<section class="sec lp" id="objetivos"><div class="wrap">
+  <div class="lp-top">
+    <div class="lp-circle rv"><b><span data-count="6">0</span></b><small>objetivos para a sua saúde pelo esporte</small></div>
+    <div class="lp-note rv d2"><span class="lp-num">#IME</span><div><h4>Primeiro serviço das Américas certificado pela FIMS</h4><p>Collaborating Center of Sports Medicine — Federação Internacional de Medicina do Esporte.</p></div></div>
+  </div>
+  <div class="lp-big2" aria-hidden="true"><span class="l1">Saúde pelo</span> <span class="l2">Esporte,</span><br><span class="l3">com Ciência.</span></div>
+  <div class="obrow" id="obRow"></div>
+  <div class="scta rv"><a class="btn btn-p" href="#contato">Agende sua avaliação <b>↗</b></a><a class="btn btn-g" href="#phoenix">Conheça o Phoenix <b>→</b></a></div>
+</div></section>
+
+<!-- PHOENIX (landing) -->
+<section class="sec" id="phoenix"><div class="wrap">
+  <div class="tour">
+    <div class="tour-l">
+      <h2 class="tour-h rv"><span>Conheça o</span><span>Projeto</span><b>Phoenix</b></h2>
+      <p class="rv d1">O IME e a Fisioterapia juntos, em um só lugar: da reabilitação à alta performance, com a Medicina do Esporte coordenando cada etapa.</p>
+      <a class="btn btn-p rv d2" href="#contato">Agende sua visita <b>↗</b></a>
+    </div>
+    <div class="tour-r">
+      <article class="tc rv"><img src="assets/ph_fisio.jpg" alt="Fisioterapia"><div class="tc-cap"><span class="tc-k">1º andar</span><b>Fisioterapia</b><small>Reabilitação traumato-ortopédica, esportiva e postural. Sessões, pacotes particulares e convênios.</small></div></article>
+      <article class="tc up rv d1"><img src="assets/ph_espec.jpg" alt="Especialidades"><div class="tc-cap"><span class="tc-k">Especialidades</span><b>Um especialista para cada dor</b><small>Pélvica · ATM · Acupuntura · Palmilhas · Drenagem · Liberação</small></div></article>
+      <article class="tc rv d2"><img src="assets/ph_programas.jpg" alt="Programas"><div class="tc-cap"><span class="tc-k">2º andar</span><b>Programas</b><small>Performance e emagrecimento com o Dr. Felix e parceiros.</small></div></article>
+    </div>
+  </div>
+</div></section>
+
+<!-- EQUIPE (landing) -->
+<section class="sec lp" id="equipe"><div class="wrap">
+  <div class="lp-head">
+    <h2 class="lp-h2 rv"><span>Equipe</span> <b>multidisciplinar</b></h2>
+    <div class="lp-circle sm rv d1"><b><span data-count="20">0</span>+</b><small>profissionais</small></div>
+  </div>
+  <p class="lp-sub rv d2">Sob a coordenação do Dr. Felix, trabalhamos para avaliar os parâmetros que influenciam o seu desempenho, reabilitando sua saúde, incentivando a mudança de hábitos alimentares e educando para um novo patamar de performance física e atlética.</p>
+  <div class="team" id="team"></div>
+  <div class="scta rv"><a class="btn btn-p" href="#contato">Agende com nossa equipe <b>↗</b></a><a class="btn btn-g" href="#contato">Ver telefones <b>→</b></a></div>
+</div></section>
+
+<!-- CONTATO (landing) -->
+<section id="contato"><div class="wrap">
+  <div class="fin">
+    <img src="assets/physio16.jpg" alt="Fisioterapeuta atendendo paciente">
+    <div class="fin-big" aria-hidden="true">AGENDE</div>
+    <div class="fin-in">
+      <div class="fin-l">
+        <span class="tag rv"><i></i> Comece agora</span>
+        <h2 class="rv">Agende já a<br>sua consulta</h2>
+        <div class="phones rv d2">
+          <div><small>Telefone</small>51 3230 2610</div>
+          <div><small>Telefone</small>51 3230 2628</div>
+          <div><small>Telefone</small>51 3026 2610</div>
+          <div><small>Celular</small>51 9536 1286</div>
+        </div>
+        <div class="addr rv d3"><span style="font-size:22px">⌖</span><span><b>Centro Clínico Mãe de Deus</b><br>Rua Costa, 30 – Térreo · Menino Deus<br>Porto Alegre • RS</span></div>
+      </div>
+      <div class="fin-badge rv d2"><b><span data-count="25">0</span>+</b><small>anos de experiência do Dr. Felix</small></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© Instituto de Medicina do Esporte · Phoenix</span><span>Desenvolvemos saúde, aprimoramos performance.</span></div></footer>
+
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* split words */
+$$('[data-split]').forEach(el=>{
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}
+        const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});
+      c.replaceWith(f)} else if(c.nodeType===1&&!c.classList.contains('w')) walk(c)})};
+  walk(el);
+  $$('.w>span',el).forEach((s,i)=>s.style.transitionDelay=(i*0.045)+'s');
+});
+
+/* reveal + counters */
+const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.count,from=+(el.dataset.from||0),d=1800,t0=performance.now();
+  const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,4);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(count);if(e.target.dataset.count)count(e.target);io.unobserve(e.target)}}),{threshold:.18});
+$$('.rv,[data-split],.lab3d').forEach(el=>io.observe(el));
+$$('[data-count]').forEach(el=>io.observe(el));
+
+/* typed */
+const lines=['Um dos centros mais modernos e completos do sul do país.','Avaliação, prevenção, tratamento e reabilitação de lesões esportivas.','Ciência, equipe multidisciplinar e tecnologia de ponta a favor do seu desempenho.'];
+const ty=$('#ty');let li=0,ci=0,del=false;
+const tick=()=>{const L=lines[li];if(!del){ci++;ty.textContent=L.slice(0,ci);if(ci===L.length){del=true;return setTimeout(tick,2600)}}
+  else{ci-=2;ty.textContent=L.slice(0,Math.max(0,ci));if(ci<=0){del=false;li=(li+1)%lines.length}}setTimeout(tick,del?14:34)};
+setTimeout(tick,900);
+
+/* marquee */
+const mqw=['Medicina do Esporte','Fisioterapia','Nutrição do Esporte','Ergoespirometria','Curva de Lactato','DEXA','Baropodometria','Pilates','Educação Física','Fisiatria'];
+$('#mq').innerHTML=[...mqw,...mqw].map(w=>`<span>${w}</span>`).join('');
+
+/* nav solid */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+
+/* hero parallax */
+const hv=$('#hv'),doc=$('#doc');
+addEventListener('scroll',()=>{if(reduce)return;const y=scrollY;if(y<1000){hv.style.transform=`translateY(${y*0.12}px)`;doc.style.translate=`0 ${y*0.08}px`}},{passive:true});
+{const sl=$$('#hv img');let k=0;setInterval(()=>{sl[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on')},5200)}
+
+/* cursor glow */
+const cg=$('#cg');addEventListener('pointermove',e=>{cg.style.left=e.clientX+'px';cg.style.top=e.clientY+'px'},{passive:true});
+
+/* 3D tilt */
+$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{if(reduce||e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(1000px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+  el.addEventListener('pointerleave',()=>el.style.transform='')});
+
+/* FAN */
+const cards=[
+ {t:'Medicina do Esporte',s:'Consulta e avaliações',img:'assets/c_medesporte.jpg',d:'Centro para alavancar e aprimorar as suas capacidades físicas e melhorar o seu rendimento esportivo.'},
+ {t:'Centro de Fisioterapia',s:'Reabilitação em 3 fases',img:'assets/c_fisio.jpg',d:'Reabilitação traumato-ortopédica, esportiva e postural, com equipamentos de última geração.'},
+ {t:'Mais Pilates',s:'Postura, força e flexibilidade',img:'assets/c_pilates.jpg',d:'Prevenção e reabilitação de alterações músculo-esqueléticas e desequilíbrios musculares.'},
+ {t:'Fisiatria',s:'Médico Fisiatra',img:'assets/c_fisiatria.jpg',d:'Consulta, tratamentos auxiliares como Auriculoterapia Chinesa e Dry Needling.'},
+ {t:'Nutrição do Esporte',s:'Programa Start · 8 semanas',img:'assets/c_nutri.jpg',d:'Educação para uma alimentação saudável e duradoura, com avaliações antropométricas.'},
+ {t:'Educação Física',s:'Programa Trainer',img:'assets/c_edfis.jpg',d:'Treinamento prescrito a partir das avaliações de performance, com máxima eficiência e segurança.'}
+];
+const fan=$('#fan');
+fan.innerHTML=cards.map((c,i)=>`<div class="fc" data-i="${i}"><img src="${c.img}" alt="${c.t}"><div class="lab"><div><h3>${c.t}</h3><small>${c.s}</small></div><b>↗</b></div><div class="desc">${c.d}</div></div>`).join('');
+const fcs=$$('.fc',fan);let cur=0;
+const layout=()=>{const n=fcs.length,w=innerWidth,sp=w<700?150:Math.min(300,w*.21);
+  fcs.forEach((el,i)=>{let k=((i-cur)%n+n)%n;if(k>n/2)k-=n;const a=Math.abs(k);
+    el.className='fc'+(k===0?' c0':'');
+    el.style.zIndex=10-a;el.style.opacity=a>2?0:1;el.style.filter=a?`saturate(${1-a*.3}) brightness(${1-a*.08})`:'none';
+    el.style.transform=`translate(-50%,-50%) translateX(${k*sp}px) translateY(${a*a*14}px) translateZ(${-a*120}px) rotate(${k*9}deg) rotateY(${k*-8}deg) scale(${1-a*.06})`})};
+layout();addEventListener('resize',layout);
+const go=d=>{cur=(cur+d+fcs.length)%fcs.length;layout()};
+$('#fnext').onclick=()=>go(1);$('#fprev').onclick=()=>go(-1);
+fcs.forEach(el=>el.onclick=()=>{const i=+el.dataset.i;if(i!==cur){cur=i;layout()}else location.hash='#contato'});
+let auto=setInterval(()=>go(1),4200);fan.addEventListener('pointerenter',()=>clearInterval(auto));
+
+/* HOTSPOTS */
+const hs=[
+ {x:52,y:24,k:'ERGOESPIROMETRIA',n:'VO<sup>2</sup>',p:'Capacidade cardiorrespiratória medida em esforço, base para prescrever o seu treino.',t:'Ergoespirometria',s:'coração e pulmão em esforço'},
+ {x:23,y:38,k:'CURVA DE LACTATO',n:'mmol',p:'Mostra em que intensidade o seu corpo trabalha melhor — e onde ele cansa.',t:'Curva de Lactato',s:'zonas de treino',l:1},
+ {x:55,y:35,k:'COMPOSIÇÃO CORPORAL',n:'DEXA',p:'DEXA, bioimpedância e antropometria: massa magra, gordura e densidade óssea.',t:'DEXA · Bioimpedância',s:'composição corporal'},
+ {x:50,y:46,k:'POSTURAL',n:'FMS',p:'Avaliação postural e da Função Muscular (FMS): onde o movimento perde eficiência.',t:'Postural · FMS',s:'quadril e cadeia muscular',l:1},
+ {x:68,y:60,k:'DINAMOMETRIA',n:'kgf',p:'Força muscular medida com precisão, para treinar e reabilitar com números.',t:'Dinamometria',s:'força muscular'},
+ {x:35,y:66,k:'AVALIAÇÃO METABÓLICA',n:'kcal',p:'Quanto o seu corpo gasta em repouso, para ajustar dieta e treino.',t:'Avaliação Metabólica',s:'gasto energético',l:1},
+ {x:78,y:95,k:'BAROPODOMETRIA',n:"E | D",p:'Como o seu pé distribui o peso na pisada, parado e em movimento.',t:'Baropodometria',s:'pisada'}
+];
+const ath=$('#ath');
+ath.insertAdjacentHTML('beforeend',hs.map((h,i)=>`<div class="hs${h.l?' l':''}${i===0?' on':''}" style="left:${h.x}%;top:${h.y}%" data-i="${i}"><div class="p"></div><div class="tip">${h.t}<small>${h.s}</small></div></div>`).join(''));
+const hss=$$('.hs',ath);let hi=0,hauto;
+const pick=i=>{hi=i;hss.forEach((e,j)=>e.classList.toggle('on',j===i));const h=hs[i];$('#rdk').textContent=h.k;const n=$('#rdn');n.style.opacity=0;setTimeout(()=>{n.innerHTML=h.n;$('#rdp').textContent=h.p;n.style.opacity=1},200)};
+$('#rdn').style.transition='opacity .25s';
+hss.forEach(e=>{e.addEventListener('pointerenter',()=>{clearInterval(hauto);pick(+e.dataset.i)});e.addEventListener('click',()=>{clearInterval(hauto);pick(+e.dataset.i)})});
+hauto=setInterval(()=>pick((hi+1)%hs.length),3000);
+/* phases */
+const ph=$$('#phase>div');let pi=0;setInterval(()=>{ph.forEach((e,j)=>e.classList.toggle('on',j===pi));pi=(pi+1)%ph.length},2400);
+/* tabs (decor) */
+$('.tabs').innerHTML=['Medicina do Esporte','Fisioterapia','Nutrição','Pilates'].map((t,i)=>`<button class="${i?'':'on'}">${t}</button>`).join('');
+/* lab tilt on mouse */
+const scr=$('.screen');$('#lab3d').addEventListener('pointermove',e=>{if(reduce||innerWidth<1100||e.pointerType!=='mouse')return;const r=scr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;scr.style.transform=`rotateX(${4-y*6}deg) rotateY(${-4+x*8}deg)`});
+
+/* objetivos cards */
+{const OB=[['Avaliações','Avaliamos as capacidades físicas e a performance do rendimento esportivo.'],['Treinamentos personalizados','Redução de peso, aumento da potência e massa muscular e melhora na biomecânica do movimento.'],['Prevenção e tratamento','Diagnosticamos, tratamos e prevenimos lesões traumato-ortopédicas.'],['Otimização de resultados','Resultados integrados à saúde, para esportistas profissionais e amadores.'],['Capacitação','Capacitamos profissionais para avaliar e monitorar a saúde e o desempenho esportivo.'],['Detecção de talentos','Com nossos testes de performance, identificamos novos talentos esportivos.']];
+const r=document.getElementById('obRow');r.innerHTML=OB.map((o,i)=>`<div class="obc rv d${i%4}"><span class="n">#0${i+1}</span><h4>${o[0]}</h4><p>${o[1]}</p></div>`).join('');
+r.querySelectorAll('.rv').forEach(e=>io.observe(e));const cs=[...r.children];let k=0;setInterval(()=>{if(r.matches(':hover'))return;cs.forEach((c,j)=>c.classList.toggle('on',j===k));k=(k+1)%cs.length},2200);}
+/* TEAM */
+const team=[
+ ['Médico do Esporte',[['Dr. Felix Albuquerque Drummond','CRM 15828'],['Dr. Henrique Calheiros Soares Pinheiro','CRM 32617'],['Dr. Luiz Antônio Barcellos Crescente','CRM 15691 · Responsável Técnico'],['Dr. Rodrigo Prestes','Residente Médico do Esporte']]],
+ ['Médico Fisiatra',[['Dr. André Moll','CRM 13750'],['Dra. Patrícia Zambone da Silva','CRM 29168']]],
+ ['Nutricionista do Esporte',[['Cíntia Carvalho','CRN 2 – 970']]],
+ ['Educadores Físicos',[['Aline Viegas','CREF 5225'],['Douglas Dos Santos Soares','CREF 19474'],['Guilherme Scheffer','CREF 11554']]],
+ ['Fisioterapeutas',[['Bruna Machado Herberts','CREFITO 5 – 192935 F'],['Daniele Keller Jacobsen','CREFITO 5 – 140924 F'],['Flávio Leite da Silva','CREFITO 5 – 142.293 F'],['Jéssica Melo de Almeida Medeiros','CREFITO 191894 F'],['Márcio Alessandro Melo Soares','CREFITO 5 – 61431 F'],['Marco Aurélio Ribeiro da Paz','CREFITO 5 – 38758 F · Responsável Técnico'],['Paulo Ricardo da Silva Roza','CREFITO 5 – 92029 F'],['Pedro Henrique dos Santos','CREFITO 5 166836 F'],['Vanessa Lenz','CREFITO – 89573 F'],['Vitor Natael da Silva Neves','CREFITO (9032 LTT/F)']]]
+];
+$('#team').innerHTML=team.map((g,i)=>{const L=g[1].map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('');return `<div class="tg rv d${i%4}"><h4>${g[0]}</h4>${g[1].length>4?`<div class="ls">${L}</div><div class="more">↓ role para ver todos (${g[1].length})</div>`:L}</div>`}).join('');
+$$('#team .rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
