@@ -126,7 +126,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .fanctl button{width:56px;height:38px;border-radius:999px;border:0;background:var(--lime);cursor:pointer;font-size:18px;transition:transform .3s}
 .fanctl button:hover{transform:scale(1.06)}
 .fan{position:relative;height:clamp(420px,42vw,540px);perspective:1600px}
-.fc{position:absolute;left:50%;top:50%;width:clamp(260px,30vw,420px);aspect-ratio:4/4.1;max-width:100%;border-radius:48px;overflow:hidden;background:#222;box-shadow:0 40px 70px -30px rgba(0,30,30,.5);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;cursor:pointer;transform-style:preserve-3d}
+.fc{position:absolute;left:50%;top:50%;transition:transform 1.1s cubic-bezier(.2,.85,.2,1),opacity .8s,filter .8s!important;width:clamp(260px,30vw,420px);aspect-ratio:4/4.1;max-width:100%;border-radius:48px;overflow:hidden;background:#222;box-shadow:0 40px 70px -30px rgba(0,30,30,.5);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;cursor:pointer;transform-style:preserve-3d}
 .fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
 .fc:hover img{transform:scale(1.06)}
 .fc{background:#eef1f0!important}
@@ -671,16 +671,24 @@ const cards=[
 const fan=$('#fan');
 fan.innerHTML=cards.map((c,i)=>`<div class="fc" data-i="${i}"><img src="${c.img}" alt="${c.t}"><div class="lab"><div><h3>${c.t}</h3><small>${c.s}</small></div><b>↗</b></div><div class="desc">${c.d}</div></div>`).join('');
 const fcs=$$('.fc',fan);let cur=0;
+let fanOpen=false;
 const layout=()=>{const n=fcs.length,w=innerWidth,sp=w<700?150:Math.min(300,w*.21);
   fcs.forEach((el,i)=>{let k=((i-cur)%n+n)%n;if(k>n/2)k-=n;const a=Math.abs(k);
     el.className='fc'+(k===0?' c0':'');
-    el.style.zIndex=10-a;el.style.opacity=a>2?0:1;el.style.filter=a?`saturate(${1-a*.3}) brightness(${1-a*.08})`:'none';
+    el.style.zIndex=10-a;
+    if(!fanOpen){el.style.transitionDelay='0s';el.style.opacity=a>2?0:1;el.style.filter='none';
+      el.style.transform=`translate(-50%,-50%) translateY(40px) rotate(${k*2}deg) scale(.86)`;return;}
+    el.style.opacity=a>2?0:1;el.style.filter=a?`saturate(${1-a*.3}) brightness(${1-a*.08})`:'none';
     el.style.transform=`translate(-50%,-50%) translateX(${k*sp}px) translateY(${a*a*14}px) translateZ(${-a*120}px) rotate(${k*9}deg) rotateY(${k*-8}deg) scale(${1-a*.06})`})};
 layout();addEventListener('resize',layout);
-const go=d=>{cur=(cur+d+fcs.length)%fcs.length;layout()};
+const go=d=>{fcs.forEach(e=>e.style.transitionDelay='0s');cur=(cur+d+fcs.length)%fcs.length;layout()};
 $('#fnext').onclick=()=>go(1);$('#fprev').onclick=()=>go(-1);
-fcs.forEach(el=>el.onclick=()=>{const i=+el.dataset.i;if(i!==cur){cur=i;layout()}else location.hash='#contato'});
-let auto=setInterval(()=>go(1),4200);fan.addEventListener('pointerenter',()=>clearInterval(auto));
+fcs.forEach(el=>el.onclick=()=>{const i=+el.dataset.i;if(i!==cur){go(0);cur=i;layout()}else location.hash='#contato'});
+let auto;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{fanOpen=true;
+  fcs.forEach((el,i)=>{let k=((i-cur)%fcs.length+fcs.length)%fcs.length;if(k>fcs.length/2)k-=fcs.length;el.style.transitionDelay=(Math.abs(k)*0.12)+'s'});
+  layout();auto=setInterval(()=>go(1),4200);},350)}},{threshold:.35}).observe(fan);
+fan.addEventListener('pointerenter',()=>clearInterval(auto));
 
 /* HOTSPOTS */
 const hs=[
