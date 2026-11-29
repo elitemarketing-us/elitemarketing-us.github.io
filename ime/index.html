@@ -428,13 +428,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .lablogos img{height:26px;width:auto}.lablogos i{width:1px;height:20px;background:rgba(20,24,24,.18)}
 .fc.scr{transition:opacity .3s,filter .3s!important}
 @media (max-width:700px){.bgl{opacity:.35}.brands img{height:34px}.lablogos{right:14px;bottom:14px}.lablogos img{height:20px}}
+.labcard img{object-position:50% 38%}
+.labcard::before{background:radial-gradient(120% 90% at 100% 0%,rgba(190,255,80,.55) 0%,rgba(190,255,80,.28) 32%,rgba(190,255,80,0) 58%),linear-gradient(0deg,rgba(246,248,247,.97) 0%,rgba(246,248,247,.88) 30%,rgba(246,248,247,.35) 55%,rgba(246,248,247,0) 75%)!important}
+.labcard h3{margin-top:110px}
+.screen{background:linear-gradient(160deg,rgba(247,248,248,.62) 0%,rgba(233,236,236,.55) 100%)!important;backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1)}
+.lab3d{z-index:1}
+.tabs button{cursor:pointer;transition:background .25s,color .25s,transform .2s}.tabs button:hover{transform:translateY(-2px)}
+.lablogos img{height:24px}
+.lp-trophy{position:relative;width:240px;height:270px;flex:none}
+.lp-trophy .tro{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 26px 30px rgba(0,40,40,.22))}
+.lp-trophy .tin{position:absolute;left:50px;right:50px;top:30px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lp-trophy b{font:600 52px/1 "Inter Tight";letter-spacing:-.04em;background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lp-trophy small{font:500 11.5px/1.3 Manrope;color:var(--ink2);margin-top:6px;max-width:120px}
+@media (max-width:560px){.lp-trophy{width:190px;height:214px}.lp-trophy .tin{left:40px;right:40px;top:22px;height:112px}.lp-trophy b{font-size:40px}.lp-trophy small{font-size:10px}}
 </style>
 </head>
 <body>
 <div class="cg" id="cg"></div>
 
 <nav class="top" id="nav"><div class="wrap"><div class="bar">
-  <a class="logo" href="#topo"><img src="assets/phoenix_full.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"></a>
+  <a class="logo" href="#topo"><img src="assets/phoenix_sm.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_sm.png" alt="IME · Instituto de Medicina do Esporte"></a>
   <div class="menu">
     <a href="#instituto">O Instituto</a><a href="#servicos">Serviços</a><a href="#laboratorio">Avaliações</a><a href="#programas">Programas</a><a href="#phoenix">Phoenix</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a>
   </div>
@@ -517,10 +530,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="rc">
         <div class="readout"><div style="display:flex;justify-content:space-between;align-items:center"><small style="font:600 11px Manrope;letter-spacing:.14em;color:var(--mute)" id="rdk">ERGOESPIROMETRIA</small><span style="font-size:18px">⌁</span></div>
           <div class="dot" id="rdn">VO<sup>2</sup></div><p id="rdp">Capacidade cardiorrespiratória medida em esforço, base para prescrever o seu treino.</p></div>
-        <div class="labcard"><img src="assets/football.jpg" alt="Jogador de futebol em movimento"><span style="font:600 12px Manrope;opacity:.8">◷ Programa Performance</span><h3>Alavancar a sua performance com segurança</h3><a class="pl" href="#programas">↗</a></div>
+        <div class="labcard"><img src="assets/pushup.jpg" alt="Atleta fazendo flexão"><span style="font:600 12px Manrope;opacity:.8">◷ Programa Performance</span><h3>Alavancar a sua performance com segurança</h3><a class="pl" href="#programas">↗</a></div>
       </div>
     </div>
-    <div class="lablogos"><img src="assets/phoenix_full.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"></div><div class="tabs" aria-hidden="true"></div>
+    <div class="lablogos"><img src="assets/phoenix_sm.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_sm.png" alt="IME · Instituto de Medicina do Esporte"></div><div class="tabs" aria-hidden="true"></div>
     </div>
   </div>
 </div></section>
@@ -555,7 +568,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div>
     <span class="tag rv"><i></i> O Instituto</span>
     <div class="q split" data-split>“A saúde pelo esporte é nosso lema maior. <span>É o nosso ponto de partida e também nosso norteador.</span>”</div>
-    <div class="brands rv"><img src="assets/phoenix_full.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"></div>
+    <div class="brands rv"><img src="assets/phoenix_sm.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_sm.png" alt="IME · Instituto de Medicina do Esporte"></div>
     <p class="rv d1"><b>Dr. Felix Albuquerque Drummond</b> · Médico do Esporte</p>
     <p class="rv d2">O IME é um centro de avaliação para atletas de alto rendimento, esportistas amadores e pessoas em geral que desejem iniciar uma atividade física e melhorar seu quadro geral de saúde. Coordenado pelo Dr. Felix, com mais de 25 anos de experiência, é referência internacional na área.</p>
     <div class="creds rv d3">
@@ -577,7 +590,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <!-- OBJETIVOS (landing) -->
 <section class="sec lp" id="objetivos"><div class="wrap">
   <div class="lp-top">
-    <div class="lp-circle rv"><b><span data-count="6">0</span></b><small>objetivos para a sua saúde pelo esporte</small></div>
+    <div class="lp-trophy rv"><svg class="tro" viewBox="0 0 240 270" aria-hidden="true"><path d="M58 40h124v6c22 0 44 6 44 32 0 30-28 46-56 50" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M182 46" /><path d="M58 46c-22 0-44 6-44 32 0 30 28 46 56 50" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M50 22h140v58c0 58-34 92-70 96-36-4-70-38-70-96z" fill="#fff"/><rect x="108" y="172" width="24" height="34" rx="6" fill="#fff"/><path d="M70 214h100a10 10 0 0 1 10 10v20H60v-20a10 10 0 0 1 10-10z" fill="#fff"/><rect x="46" y="244" width="148" height="20" rx="10" fill="#fff"/></svg><div class="tin"><b><span data-count="6">0</span></b><small>objetivos para a sua saúde pelo esporte</small></div></div>
     <div class="lp-note rv d2"><img class="lp-nlogo" src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"><div><h4>Primeiro serviço das Américas certificado pela FIMS</h4><p>Collaborating Center of Sports Medicine — Federação Internacional de Medicina do Esporte.</p></div></div>
   </div>
   <div class="lp-big2" aria-hidden="true"><span class="l1">Saúde pelo</span> <span class="l2">Esporte,</span><br><span class="l3">com Ciência.</span></div>
@@ -629,7 +642,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         </div>
         <div class="addr rv d3"><span style="font-size:22px">⌖</span><span><b>Centro Clínico Mãe de Deus</b><br>Rua Costa, 30 – Térreo · Menino Deus<br>Porto Alegre • RS</span></div>
       </div>
-      <div class="brands finbrands rv"><img src="assets/phoenix_full.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"></div>
+      <div class="brands finbrands rv"><img src="assets/phoenix_sm.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_sm.png" alt="IME · Instituto de Medicina do Esporte"></div>
       <div class="fin-badge rv d2"><b><span data-count="25">0</span>+</b><small>anos de experiência do Dr. Felix</small></div>
     </div>
   </div>
@@ -689,12 +702,12 @@ $$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{if(reduce||e.poin
 
 /* FAN */
 const cards=[
- {t:'Medicina do Esporte',s:'Consulta e avaliações',img:'assets/c_medesporte.jpg',d:'Centro para alavancar e aprimorar as suas capacidades físicas e melhorar o seu rendimento esportivo.'},
- {t:'Centro de Fisioterapia',s:'Reabilitação em 3 fases',img:'assets/c_fisio.jpg',d:'Reabilitação traumato-ortopédica, esportiva e postural, com equipamentos de última geração.'},
+ {t:'Medicina do Esporte',s:'Consulta e avaliações',img:'assets/c_med2.jpg',d:'Centro para alavancar e aprimorar as suas capacidades físicas e melhorar o seu rendimento esportivo.'},
+ {t:'Centro de Fisioterapia',s:'Reabilitação em 3 fases',img:'assets/c_fisio2.jpg',d:'Reabilitação traumato-ortopédica, esportiva e postural, com equipamentos de última geração.'},
  {t:'Mais Pilates',s:'Postura, força e flexibilidade',img:'assets/c_pilates.jpg',d:'Prevenção e reabilitação de alterações músculo-esqueléticas e desequilíbrios musculares.'},
  {t:'Fisiatria',s:'Médico Fisiatra',img:'assets/c_fisiatria.jpg',d:'Consulta, tratamentos auxiliares como Auriculoterapia Chinesa e Dry Needling.'},
  {t:'Nutrição do Esporte',s:'Programa Start · 8 semanas',img:'assets/c_nutri.jpg',d:'Educação para uma alimentação saudável e duradoura, com avaliações antropométricas.'},
- {t:'Educação Física',s:'Programa Trainer',img:'assets/c_edfis.jpg',d:'Treinamento prescrito a partir das avaliações de performance, com máxima eficiência e segurança.'}
+ {t:'Educação Física',s:'Programa Trainer',img:'assets/c_edfis2.jpg',d:'Treinamento prescrito a partir das avaliações de performance, com máxima eficiência e segurança.'}
 ];
 const fan=$('#fan');
 fan.innerHTML=cards.map((c,i)=>`<div class="fc" data-i="${i}"><img src="${c.img}" alt="${c.t}"><div class="lab"><div><h3>${c.t}</h3><small>${c.s}</small></div><b>↗</b></div><div class="desc">${c.d}</div></div>`).join('');
@@ -738,7 +751,7 @@ const hs=[
 const ath=$('#ath');
 ath.insertAdjacentHTML('beforeend',hs.map((h,i)=>`<div class="hs${h.l?' l':''}${i===0?' on':''}" style="left:${h.x}%;top:${h.y}%" data-i="${i}"><div class="p"></div><div class="tip">${h.t}<small>${h.s}</small></div></div>`).join(''));
 const hss=$$('.hs',ath);let hi=0,hauto;
-const pick=i=>{hi=i;hss.forEach((e,j)=>e.classList.toggle('on',j===i));const h=hs[i];$('#rdk').textContent=h.k;const n=$('#rdn');n.style.opacity=0;setTimeout(()=>{n.innerHTML=h.n;$('#rdp').textContent=h.p;n.style.opacity=1},200)};
+const pick=i=>{hi=i;if(window.__tabOn)window.__tabOn(HT[i]);hss.forEach((e,j)=>e.classList.toggle('on',j===i));const h=hs[i];$('#rdk').textContent=h.k;const n=$('#rdn');n.style.opacity=0;setTimeout(()=>{n.innerHTML=h.n;$('#rdp').textContent=h.p;n.style.opacity=1},200)};
 $('#rdn').style.transition='opacity .25s';
 let hwait=null;const hstart=()=>{clearInterval(hauto);hauto=setInterval(()=>pick((hi+1)%hs.length),3000)};
 const hhold=i=>{clearInterval(hauto);clearTimeout(hwait);pick(i);hwait=setTimeout(hstart,7000)};
@@ -749,7 +762,10 @@ hstart();
 /* phases */
 const ph=$$('#phase>div');let pi=0;setInterval(()=>{ph.forEach((e,j)=>e.classList.toggle('on',j===pi));pi=(pi+1)%ph.length},2400);
 /* tabs (decor) */
-$('.tabs').innerHTML=['Medicina do Esporte','Fisioterapia','Nutrição','Pilates'].map((t,i)=>`<button class="${i?'':'on'}">${t}</button>`).join('');
+const TABS=['Medicina do Esporte','Fisioterapia','Nutrição','Pilates'],HT=[0,0,2,3,1,2,1];
+$('.tabs').innerHTML=TABS.map((t,i)=>`<button type="button" class="${i?'':'on'}" data-t="${i}">${t}</button>`).join('');
+const tbs=$$('.tabs button');const tabOn=t=>tbs.forEach((b,j)=>b.classList.toggle('on',j===t));window.__tabOn=tabOn;
+tbs.forEach(b=>b.onclick=()=>{const t=+b.dataset.t;const list=HT.map((x,i)=>x===t?i:-1).filter(i=>i>=0);const cur=list.indexOf(hi);hhold(list[(cur+1)%list.length]);});
 /* lab tilt on mouse */
 const scr=$('.screen');$('#lab3d').addEventListener('pointermove',e=>{if(reduce||innerWidth<1100||e.pointerType!=='mouse')return;const r=scr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;scr.style.transform=`rotateX(${4-y*6}deg) rotateY(${-4+x*8}deg)`});
 
