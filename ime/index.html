@@ -459,7 +459,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .phw .pglyph{display:inline-block;width:.68em;height:1em;vertical-align:-.175em;overflow:visible}
 #objetivos{position:relative;overflow:hidden}#objetivos>.wrap{position:relative;z-index:1}
 #objetivos .bgl.objbg{width:clamp(380px,50vw,820px);left:50%;right:auto;top:2%;transform:translateX(-50%);opacity:.4}
-.ath{width:420px!important;aspect-ratio:922/1217!important;transform-style:preserve-3d;animation:ath3d 7s ease-in-out infinite;will-change:transform}
+.ath{width:420px!important;aspect-ratio:922/1217!important;transform-style:preserve-3d;will-change:transform}
 .ath .run{filter:drop-shadow(18px 30px 26px rgba(0,30,30,.28))}
 @keyframes ath3d{0%,100%{transform:perspective(1200px) rotateY(-14deg) rotateX(3deg) translateY(0)}50%{transform:perspective(1200px) rotateY(14deg) rotateX(-2deg) translateY(-12px)}}
 @media (prefers-reduced-motion:reduce){.ath{animation:none}}
@@ -547,7 +547,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="stage">
         <div class="glow"></div>
         <div class="ath" id="ath">
-          <img class="run" src="assets/runner2_cut.png" alt="Atleta correndo">
+          <img class="run" src="assets/runner3_cut.png" alt="Atleta correndo">
         </div>
       </div>
       <div class="rc">
@@ -763,13 +763,13 @@ fan.addEventListener('pointerenter',()=>clearInterval(auto));
 
 /* HOTSPOTS */
 const hs=[
- {x:55,y:22,k:'ERGOESPIROMETRIA',n:'VO<sup>2</sup>',p:'Capacidade cardiorrespiratória medida em esforço, base para prescrever o seu treino.',t:'Ergoespirometria',s:'coração e pulmão em esforço'},
- {x:27,y:45,k:'CURVA DE LACTATO',n:'mmol',p:'Mostra em que intensidade o seu corpo trabalha melhor — e onde ele cansa.',t:'Curva de Lactato',s:'zonas de treino',l:1},
- {x:52,y:34,k:'COMPOSIÇÃO CORPORAL',n:'DEXA',p:'DEXA, bioimpedância e antropometria: massa magra, gordura e densidade óssea.',t:'DEXA · Bioimpedância',s:'composição corporal'},
- {x:48,y:50,k:'POSTURAL',n:'FMS',p:'Avaliação postural e da Função Muscular (FMS): onde o movimento perde eficiência.',t:'Postural · FMS',s:'quadril e cadeia muscular',l:1},
- {x:74,y:58,k:'DINAMOMETRIA',n:'kgf',p:'Força muscular medida com precisão, para treinar e reabilitar com números.',t:'Dinamometria',s:'força muscular'},
- {x:26,y:74,k:'AVALIAÇÃO METABÓLICA',n:'kcal',p:'Quanto o seu corpo gasta em repouso, para ajustar dieta e treino.',t:'Avaliação Metabólica',s:'gasto energético',l:1},
- {x:82,y:86,k:'BAROPODOMETRIA',n:"E | D",p:'Como o seu pé distribui o peso na pisada, parado e em movimento.',t:'Baropodometria',s:'pisada'}
+ {x:45,y:22,k:'ERGOESPIROMETRIA',n:'VO<sup>2</sup>',p:'Capacidade cardiorrespiratória medida em esforço, base para prescrever o seu treino.',t:'Ergoespirometria',s:'coração e pulmão em esforço'},
+ {x:73,y:45,k:'CURVA DE LACTATO',n:'mmol',p:'Mostra em que intensidade o seu corpo trabalha melhor — e onde ele cansa.',t:'Curva de Lactato',s:'zonas de treino',l:1},
+ {x:48,y:34,k:'COMPOSIÇÃO CORPORAL',n:'DEXA',p:'DEXA, bioimpedância e antropometria: massa magra, gordura e densidade óssea.',t:'DEXA · Bioimpedância',s:'composição corporal'},
+ {x:52,y:50,k:'POSTURAL',n:'FMS',p:'Avaliação postural e da Função Muscular (FMS): onde o movimento perde eficiência.',t:'Postural · FMS',s:'quadril e cadeia muscular',l:1},
+ {x:26,y:58,k:'DINAMOMETRIA',n:'kgf',p:'Força muscular medida com precisão, para treinar e reabilitar com números.',t:'Dinamometria',s:'força muscular'},
+ {x:74,y:74,k:'AVALIAÇÃO METABÓLICA',n:'kcal',p:'Quanto o seu corpo gasta em repouso, para ajustar dieta e treino.',t:'Avaliação Metabólica',s:'gasto energético',l:1},
+ {x:18,y:86,k:'BAROPODOMETRIA',n:"E | D",p:'Como o seu pé distribui o peso na pisada, parado e em movimento.',t:'Baropodometria',s:'pisada'}
 ];
 const ath=$('#ath');
 ath.insertAdjacentHTML('beforeend',hs.map((h,i)=>`<div class="hs${h.l?' l':''}${i===0?' on':''}" style="left:${h.x}%;top:${h.y}%" data-i="${i}"><div class="p"></div><div class="tip">${h.t}<small>${h.s}</small></div></div>`).join(''));
