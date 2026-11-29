@@ -6,7 +6,7 @@
 <title>IME · Instituto de Medicina do Esporte</title>
 <meta name="description" content="Instituto de Medicina do Esporte — Phoenix. Desenvolvemos saúde, aprimoramos performance. Porto Alegre, RS.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter+Tight:wght@300;400;500;600;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400&family=Manrope:wght@300;400;500;600;700;800&family=Inter+Tight:wght@300;400;500;600;700&family=DotGothic16&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#E8EBEA; --paper:#F4F6F5; --card:#FFFFFF; --ink:#141818; --ink2:#4A5353; --mute:#8C9696;
@@ -406,18 +406,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 /* LOGOS IME + PHOENIX */
 .logo{gap:12px}.logo img{height:34px!important}.logo i{width:1px;height:26px;background:rgba(20,24,24,.18)}
 .tag .pin{width:14px;height:14px;flex:none;color:var(--teal)}
-.bgl{position:absolute;z-index:0;pointer-events:none;height:auto;opacity:.85;-webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 70%,transparent 96%);mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 70%,transparent 96%)}
-.bgl.ph{width:clamp(260px,33vw,540px);left:-3%;top:2%}
-.bgl.im{width:clamp(320px,42vw,700px);right:-4%;top:6%}
+.bgl{position:absolute;z-index:0;pointer-events:none;height:auto;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 70%,transparent 96%);mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 70%,transparent 96%)}
+.bgl.lgp{width:clamp(260px,33vw,540px);left:-3%;top:2%}
+.bgl.lgi{width:clamp(320px,42vw,700px);right:-4%;top:6%}
 #servicos,#laboratorio,#phoenix{position:relative;overflow:hidden}
 #servicos>.wrap,#laboratorio>.wrap,#phoenix>.wrap{position:relative;z-index:1}
-#laboratorio .bgl.ph{top:0;left:-2%}#laboratorio .bgl.im{top:-2%}
-#phoenix .bgl.ph{width:clamp(300px,40vw,640px);left:-4%;top:-6%;opacity:.9}
-.tour{background:rgba(255,255,255,.8)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#laboratorio .bgl.lgp{top:0;left:-2%}#laboratorio .bgl.lgi{top:-2%}
+#phoenix .bgl.lgp{width:clamp(300px,40vw,640px);left:-4%;top:-6%;opacity:.9}
+.tour{position:relative;overflow:hidden;isolation:isolate}.tour>.tour-l,.tour>.tour-r{position:relative;z-index:1}
+.tour .bgl.tourbg{width:clamp(260px,34%,520px);left:auto;right:12%;top:-6%;opacity:.7}
+.tour-h b.phw{font:300 clamp(46px,6vw,92px)/1 Comfortaa,"Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:6px}
 .brands{display:flex;align-items:center;gap:16px}.brands img{height:44px;width:auto}.brands i{width:1px;height:34px;background:rgba(20,24,24,.18)}
 .drsec .brands{margin-top:18px}
+.fin-l h2 .g{color:rgba(20,24,24,.32)}
+.finbrands{position:absolute;top:clamp(28px,5vw,72px);right:clamp(28px,5vw,72px);padding:12px 20px;border-radius:22px;background:rgba(255,255,255,.62);border:1px solid #fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (max-width:980px){.finbrands{position:static;align-self:flex-start}}
+.arrows span{cursor:pointer;transition:transform .2s}.arrows span:hover{transform:scale(1.08)}
 .tour-logo{height:58px;width:auto;align-self:flex-start}
-.lp-logo{height:78px;width:auto;align-self:center}
+.lp-nlogo{height:64px;width:auto;flex:none;margin-top:-4px}.lp-note{align-items:center}
 .lablogos{position:absolute;right:26px;bottom:22px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid #fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .lablogos img{height:26px;width:auto}.lablogos i{width:1px;height:20px;background:rgba(20,24,24,.18)}
 .fc.scr{transition:opacity .3s,filter .3s!important}
@@ -472,7 +478,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </div></header>
 
 <!-- SERVIÇOS -->
-<section class="sec" id="servicos"><img class="bgl ph" src="assets/phoenix_line.png" alt="" aria-hidden="true"><img class="bgl im" src="assets/ime_line.png" alt="" aria-hidden="true"><div class="wrap">
+<section class="sec" id="servicos"><img class="bgl lgp" src="assets/phoenix_line.png" alt="" aria-hidden="true"><img class="bgl lgi" src="assets/ime_line.png" alt="" aria-hidden="true"><div class="wrap">
   <div class="shead">
     <span class="tag rv"><i></i> Nossas especialidades</span>
     <h2 class="split" data-split>Tecnologia de ponta, equipe <em>altamente qualificada</em> e conhecimento científico</h2>
@@ -483,7 +489,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </div></section>
 
 <!-- LABORATÓRIO 3D -->
-<section class="sec panel" id="laboratorio"><img class="bgl ph" src="assets/phoenix_line.png" alt="" aria-hidden="true"><img class="bgl im" src="assets/ime_line.png" alt="" aria-hidden="true"><div class="wrap">
+<section class="sec panel" id="laboratorio"><img class="bgl lgp" src="assets/phoenix_line.png" alt="" aria-hidden="true"><img class="bgl lgi" src="assets/ime_line.png" alt="" aria-hidden="true"><div class="wrap">
   <div class="shead">
     <span class="tag rv"><i></i> Laboratório do Esporte</span>
     <h2 class="split" data-split>Cada parte do seu corpo, <em>medida com precisão</em></h2>
@@ -572,7 +578,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section class="sec lp" id="objetivos"><div class="wrap">
   <div class="lp-top">
     <div class="lp-circle rv"><b><span data-count="6">0</span></b><small>objetivos para a sua saúde pelo esporte</small></div>
-    <img class="lp-logo rv d1" src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"><div class="lp-note rv d2"><span class="lp-num">#IME</span><div><h4>Primeiro serviço das Américas certificado pela FIMS</h4><p>Collaborating Center of Sports Medicine — Federação Internacional de Medicina do Esporte.</p></div></div>
+    <div class="lp-note rv d2"><img class="lp-nlogo" src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"><div><h4>Primeiro serviço das Américas certificado pela FIMS</h4><p>Collaborating Center of Sports Medicine — Federação Internacional de Medicina do Esporte.</p></div></div>
   </div>
   <div class="lp-big2" aria-hidden="true"><span class="l1">Saúde pelo</span> <span class="l2">Esporte,</span><br><span class="l3">com Ciência.</span></div>
   <div class="obrow" id="obRow"></div>
@@ -580,10 +586,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </div></section>
 
 <!-- PHOENIX (landing) -->
-<section class="sec" id="phoenix"><img class="bgl ph" src="assets/phoenix_line.png" alt="" aria-hidden="true"><div class="wrap">
-  <div class="tour">
+<section class="sec" id="phoenix"><div class="wrap">
+  <div class="tour"><img class="bgl lgp tourbg" src="assets/phoenix_line.png" alt="" aria-hidden="true">
     <div class="tour-l">
-      <img class="tour-logo rv" src="assets/phoenix_full.png" alt="Phoenix · Saúde e Esporte Integrados"><h2 class="tour-h rv"><span>Conheça o</span><span>Projeto</span><b>Phoenix</b></h2>
+      <img class="tour-logo rv" src="assets/phoenix_full.png" alt="Phoenix · Saúde e Esporte Integrados"><h2 class="tour-h rv"><span>Conheça o</span><span>Projeto</span><b class="phw">phoenix</b></h2>
       <p class="rv d1">O IME e a Fisioterapia juntos, em um só lugar: da reabilitação à alta performance, com a Medicina do Esporte coordenando cada etapa.</p>
       <a class="btn btn-p rv d2" href="#contato">Agende sua visita <b>↗</b></a>
     </div>
@@ -613,9 +619,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="fin-big" aria-hidden="true">AGENDE</div>
     <div class="fin-in">
       <div class="fin-l">
-        <div class="brands rv"><img src="assets/phoenix_full.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"></div>
         <span class="tag rv"><i></i> Comece agora</span>
-        <h2 class="rv">Agende já a<br>sua consulta</h2>
+        <h2 class="rv"><span class="g">Agende já a</span><br>sua consulta</h2>
         <div class="phones rv d2">
           <div><small>Telefone</small>51 3230 2610</div>
           <div><small>Telefone</small>51 3230 2628</div>
@@ -624,6 +629,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         </div>
         <div class="addr rv d3"><span style="font-size:22px">⌖</span><span><b>Centro Clínico Mãe de Deus</b><br>Rua Costa, 30 – Térreo · Menino Deus<br>Porto Alegre • RS</span></div>
       </div>
+      <div class="brands finbrands rv"><img src="assets/phoenix_full.png" alt="Phoenix · Saúde e Esporte Integrados"><i></i><img src="assets/ime_full.png" alt="IME · Instituto de Medicina do Esporte"></div>
       <div class="fin-badge rv d2"><b><span data-count="25">0</span>+</b><small>anos de experiência do Dr. Felix</small></div>
     </div>
   </div>
@@ -734,8 +740,12 @@ ath.insertAdjacentHTML('beforeend',hs.map((h,i)=>`<div class="hs${h.l?' l':''}${
 const hss=$$('.hs',ath);let hi=0,hauto;
 const pick=i=>{hi=i;hss.forEach((e,j)=>e.classList.toggle('on',j===i));const h=hs[i];$('#rdk').textContent=h.k;const n=$('#rdn');n.style.opacity=0;setTimeout(()=>{n.innerHTML=h.n;$('#rdp').textContent=h.p;n.style.opacity=1},200)};
 $('#rdn').style.transition='opacity .25s';
-hss.forEach(e=>{e.addEventListener('pointerenter',()=>{clearInterval(hauto);pick(+e.dataset.i)});e.addEventListener('click',()=>{clearInterval(hauto);pick(+e.dataset.i)})});
-hauto=setInterval(()=>pick((hi+1)%hs.length),3000);
+let hwait=null;const hstart=()=>{clearInterval(hauto);hauto=setInterval(()=>pick((hi+1)%hs.length),3000)};
+const hhold=i=>{clearInterval(hauto);clearTimeout(hwait);pick(i);hwait=setTimeout(hstart,7000)};
+hss.forEach(e=>{e.addEventListener('pointerenter',()=>hhold(+e.dataset.i));e.addEventListener('click',()=>hhold(+e.dataset.i))});
+const har=$$('.arrows span');har[0].onclick=()=>hhold((hi-1+hs.length)%hs.length);har[1].onclick=()=>hhold((hi+1)%hs.length);
+har.forEach(a=>{a.setAttribute('role','button');a.tabIndex=0});
+hstart();
 /* phases */
 const ph=$$('#phase>div');let pi=0;setInterval(()=>{ph.forEach((e,j)=>e.classList.toggle('on',j===pi));pi=(pi+1)%ph.length},2400);
 /* tabs (decor) */
